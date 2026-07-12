@@ -1,0 +1,91 @@
+PROJECT CREATION NOTES — Expense Tracker
+
+Overview:
+- Small React + Vite expense tracker.
+- Uses React 18, Vite, @vitejs/plugin-react.
+- Persists data to localStorage (per README).
+
+Prerequisites:
+- Node.js v16+ (recommend v18+)
+- npm (comes with Node)
+- Git (if cloning)
+
+Quick setup (from scratch):
+1. Create project folder and enter it:
+   mkdir expense-tracker
+   cd expense-tracker
+
+2. Initialize npm and install deps:
+   npm init -y
+   npm install react react-dom
+   npm install -D vite @vitejs/plugin-react
+
+3. package.json scripts (ensure these exist):
+   "scripts": {
+     "dev": "vite",
+     "build": "vite build",
+     "preview": "vite preview"
+   }
+
+4. vite.config.js (example):
+   import { defineConfig } from 'vite'
+   import react from '@vitejs/plugin-react'
+   export default defineConfig({ plugins: [react()] })
+
+5. index.html (root file):
+   <!doctype html>
+   <html lang="en">
+     <head>
+       <meta charset="utf-8" />
+       <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+       <title>Expense Tracker</title>
+     </head>
+     <body>
+       <div id="root"></div>
+       <script type="module" src="/src/main.jsx"></script>
+     </body>
+   </html>
+
+6. src/ structure (present in this repo):
+   src/
+     main.jsx
+     App.jsx
+     styles.css
+     components/  (component files)
+
+7. Minimal src/main.jsx example:
+   import React from 'react'
+   import { createRoot } from 'react-dom/client'
+   import App from './App'
+   import './styles.css'
+   createRoot(document.getElementById('root')).render(<App />)
+
+8. Minimal src/App.jsx example:
+   import React from 'react'
+   export default function App() {
+     return <div>Expense Tracker</div>
+   }
+
+9. Run dev server:
+   npm install
+   npm run dev
+   Open http://localhost:5173
+
+10. Build & preview:
+    npm run build
+    npm run preview
+
+Implementation notes & tips:
+- Use React state (useState) and useEffect to load/save expenses to localStorage.
+- Organize components under src/components (ExpenseForm, ExpenseList, ExpenseItem).
+- Style via styles.css or a CSS framework; import styles in main.jsx or App.jsx.
+- For TypeScript: convert files to .tsx, add tsconfig.json and types.
+
+Files present in repo (checked):
+- README.md (quick start)
+- package.json (scripts: dev/build/preview; deps: react/react-dom; devDeps: vite/@vitejs/plugin-react)
+- vite.config.js (uses @vitejs/plugin-react)
+- index.html (mounts /src/main.jsx)
+- src/ (App.jsx, main.jsx, components/, styles.css)
+
+Created on: 2026-06-06
